@@ -1,0 +1,9 @@
+{
+  "name": "waketrades-signing",
+  "version": "1.0.0",
+  "description": "Everything a WakeTrades user signs, as readable code: sign-in, trading key, payments.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}
