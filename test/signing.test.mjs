@@ -4,6 +4,7 @@ import { signInMessage, deleteAccountMessage, STATEMENTS, SIGN_IN_CHAIN_ID } fro
 import { buildApproveAgent, KEY_DAYS } from "../src/trading-key.js";
 import { buildPayment } from "../src/payment-hyperliquid.js";
 import { buildEthPayment, USDC_ETHEREUM, usdcUnits } from "../src/payment-ethereum.js";
+import { registerLighterKeyMessage, LIGHTER_KEY_ACTIONS } from "../src/lighter-key.js";
 
 const ME = "0x1111111111111111111111111111111111111111";
 const RECEIVER = "0x2222222222222222222222222222222222222222";
@@ -54,4 +55,10 @@ test("payment on Ethereum: one USDC transfer(receiver, amount), no ETH", () => {
   assert.equal(p.tx.value, "0x0");
   assert.equal(p.amountUnits, String(usdcUnits(19.5)));
   assert.equal(p.tx.data, "0xa9059cbb" + RECEIVER.slice(2).padStart(64, "0") + (19_500_000).toString(16).padStart(64, "0"));
+});
+
+test("Lighter key: Lighter's own registration message, for one account and one key slot", () => {
+  const m = registerLighterKeyMessage({ publicKey: "0xabc", nonce: 7, accountIndex: 42, apiKeyIndex: 4 });
+  assert.equal(m, "Register Lighter Account\n\npubkey: 0xabc\nnonce: 0x0000000000000007\naccount index: 0x000000000000002a\napi key index: 0x0000000000000004\nOnly sign this message for a trusted client!");
+  assert.ok(!LIGHTER_KEY_ACTIONS.some((a) => /Transfer|Withdraw/.test(a)));
 });
